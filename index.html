@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医院预约系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+                <h1>医疗预约中心</h1>
+            </div>
+            <nav class="nav">
+                <a href="#appointment" class="nav-link active">预约挂号</a>
+                <a href="#appointments" class="nav-link">我的预约</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="appointment" class="section appointment-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>在线预约挂号</h2>
+                    <p>填写以下信息，快速完成预约</p>
+                </div>
+                
+                <div class="card appointment-card">
+                    <form id="appointmentForm" class="appointment-form" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="patientName" class="form-label">
+                                    <span class="label-text">患者姓名</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="text" id="patientName" name="patientName" 
+                                       class="form-input" placeholder="请输入患者姓名"
+                                       aria-describedby="patientNameError" required>
+                                <span id="patientNameError" class="error-message" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone" class="form-label">
+                                    <span class="label-text">联系电话</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="tel" id="phone" name="phone" 
+                                       class="form-input" placeholder="请输入手机号码"
+                                       aria-describedby="phoneError" required>
+                                <span id="phoneError" class="error-message" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="idCard" class="form-label">
+                                    <span class="label-text">身份证号</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="text" id="idCard" name="idCard" 
+                                       class="form-input" placeholder="请输入身份证号码"
+                                       aria-describedby="idCardError" required>
+                                <span id="idCardError" class="error-message" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="department" class="form-label">
+                                    <span class="label-text">选择科室</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <select id="department" name="department" 
+                                        class="form-select" aria-describedby="departmentError" required>
+                                    <option value="">请选择科室</option>
+                                    <option value="内科">内科</option>
+                                    <option value="外科">外科</option>
+                                    <option value="儿科">儿科</option>
+                                    <option value="妇产科">妇产科</option>
+                                    <option value="骨科">骨科</option>
+                                    <option value="眼科">眼科</option>
+                                    <option value="耳鼻喉科">耳鼻喉科</option>
+                                    <option value="皮肤科">皮肤科</option>
+                                    <option value="口腔科">口腔科</option>
+                                    <option value="神经内科">神经内科</option>
+                                </select>
+                                <span id="departmentError" class="error-message" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doctor" class="form-label">
+                                    <span class="label-text">选择医生</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <select id="doctor" name="doctor" 
+                                        class="form-select" aria-describedby="doctorError" required>
+                                    <option value="">请先选择科室</option>
+                                </select>
+                                <span id="doctorError" class="error-message" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="appointmentDate" class="form-label">
+                                    <span class="label-text">预约日期</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="date" id="appointmentDate" name="appointmentDate" 
+                                       class="form-input" aria-describedby="dateError" required>
+                                <span id="dateError" class="error-message" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="appointmentTime" class="form-label">
+                                    <span class="label-text">预约时段</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <select id="appointmentTime" name="appointmentTime" 
+                                        class="form-select" aria-describedby="timeError" required>
+                                    <option value="">请选择时段</option>
+                                    <option value="上午 08:00-10:00">上午 08:00-10:00</option>
+                                    <option value="上午 10:00-12:00">上午 10:00-12:00</option>
+                                    <option value="下午 14:00-16:00">下午 14:00-16:00</option>
+                                    <option value="下午 16:00-18:00">下午 16:00-18:00</option>
+                                </select>
+                                <span id="timeError" class="error-message" role="alert"></span>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="symptoms" class="form-label">
+                                    <span class="label-text">症状描述</span>
+                                </label>
+                                <textarea id="symptoms" name="symptoms" 
+                                          class="form-textarea" placeholder="请简要描述您的症状（选填）"
+                                          rows="3" aria-describedby="symptomsError"></textarea>
+                                <span id="symptomsError" class="error-message" role="alert"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                重置
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                </svg>
+                                提交预约
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="appointments" class="section appointments-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>我的预约记录</h2>
+                    <p>查看、修改或取消您的预约</p>
+                </div>
+
+                <div class="card">
+                    <div class="appointments-header">
+                        <div class="search-box">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <input type="text" id="searchInput" class="search-input" 
+                                   placeholder="搜索预约记录..." aria-label="搜索预约记录">
+                        </div>
+                        <div class="filter-group">
+                            <select id="statusFilter" class="filter-select" aria-label="筛选状态">
+                                <option value="all">全部状态</option>
+                                <option value="pending">待就诊</option>
+                                <option value="completed">已完成</option>
+                                <option value="cancelled">已取消</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="appointmentsList" class="appointments-list">
+                        <div class="empty-state">
+                            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                            <p>暂无预约记录</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">提示</h3>
+                <button class="modal-close" onclick="closeModal()" aria-label="关闭">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="modalBody" class="modal-body">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+                <button id="modalConfirm" class="btn btn-primary">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+        <div class="modal-overlay" onclick="closeEditModal()"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="editModalTitle" class="modal-title">修改预约</h3>
+                <button class="modal-close" onclick="closeEditModal()" aria-label="关闭">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" class="appointment-form" novalidate>
+                    <input type="hidden" id="editId">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="editPatientName" class="form-label">
+                                <span class="label-text">患者姓名</span>
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="editPatientName" name="editPatientName" 
+                                   class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editPhone" class="form-label">
+                                <span class="label-text">联系电话</span>
+                                <span class="required">*</span>
+                            </label>
+                            <input type="tel" id="editPhone" name="editPhone" 
+                                   class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editDepartment" class="form-label">
+                                <span class="label-text">选择科室</span>
+                                <span class="required">*</span>
+                            </label>
+                            <select id="editDepartment" name="editDepartment" 
+                                    class="form-select" required>
+                                <option value="">请选择科室</option>
+                                <option value="内科">内科</option>
+                                <option value="外科">外科</option>
+                                <option value="儿科">儿科</option>
+                                <option value="妇产科">妇产科</option>
+                                <option value="骨科">骨科</option>
+                                <option value="眼科">眼科</option>
+                                <option value="耳鼻喉科">耳鼻喉科</option>
+                                <option value="皮肤科">皮肤科</option>
+                                <option value="口腔科">口腔科</option>
+                                <option value="神经内科">神经内科</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editDoctor" class="form-label">
+                                <span class="label-text">选择医生</span>
+                                <span class="required">*</span>
+                            </label>
+                            <select id="editDoctor" name="editDoctor" 
+                                    class="form-select" required>
+                                <option value="">请先选择科室</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editAppointmentDate" class="form-label">
+                                <span class="label-text">预约日期</span>
+                                <span class="required">*</span>
+                            </label>
+                            <input type="date" id="editAppointmentDate" name="editAppointmentDate" 
+                                   class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editAppointmentTime" class="form-label">
+                                <span class="label-text">预约时段</span>
+                                <span class="required">*</span>
+                            </label>
+                            <select id="editAppointmentTime" name="editAppointmentTime" 
+                                    class="form-select" required>
+                                <option value="">请选择时段</option>
+                                <option value="上午 08:00-10:00">上午 08:00-10:00</option>
+                                <option value="上午 10:00-12:00">上午 10:00-12:00</option>
+                                <option value="下午 14:00-16:00">下午 14:00-16:00</option>
+                                <option value="下午 16:00-18:00">下午 16:00-18:00</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="editSymptoms" class="form-label">
+                                <span class="label-text">症状描述</span>
+                            </label>
+                            <textarea id="editSymptoms" name="editSymptoms" 
+                                      class="form-textarea" rows="3"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditModal()">取消</button>
+                <button class="btn btn-primary" onclick="saveEdit()">保存修改</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="alert" aria-live="polite">
+        <span id="toastMessage"></span>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 医疗预约中心. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
